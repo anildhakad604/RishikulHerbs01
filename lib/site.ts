@@ -13,8 +13,9 @@ export const BUSINESS = {
 // Landing-page configuration (product copy + contact shown on the page).
 export const LP = {
   LP_PRODUCT_NAME: "Rishikul VigorKing Combo",
-  LP_PRODUCT_PRICE: "1999", // right-side price (as on rishikulherbs.com)
-  LP_PRODUCT_ORIGINAL_PRICE: "3999", // crossed-out price
+  // Shown price = the 1-month pack (PACKS[0]); 2/3-month packs are chosen in the order form.
+  LP_PRODUCT_PRICE: "1499",
+  LP_PRODUCT_ORIGINAL_PRICE: "1999", // crossed-out price = 1-pack MRP
   LP_HERO_HEADLINE: "7 दिनों में बेहतर जीवन की शुरुआत",
   LP_CTA_PRIMARY_TEXT: "अभी ऑर्डर करें",
   LP_WHATSAPP_NUMBER: "91" + BUSINESS.PHONE_DIGITS,
@@ -45,7 +46,7 @@ export type Pack = (typeof PACKS)[number];
 export const UPI_ID = "Rishikulherbs@ybl";
 export const UPI_NAME = BUSINESS.NAME;
 export const UPI_QR_IMAGE = "/new-images/payment-qr.jpeg";
-// Product price minus the advertised 10% online-payment discount (1999 -> 1799).
+// Product price minus the advertised 10% online-payment discount (1499 -> 1349).
 export const UPI_DEFAULT_AMOUNT = Math.round(Number(LP.LP_PRODUCT_PRICE) * 0.9);
 
 export function openOrderModal() {
