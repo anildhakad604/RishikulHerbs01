@@ -23,6 +23,9 @@ export const LP = {
   LP_CONTACT_EMAIL: BUSINESS.EMAIL,
 } as const;
 
+// Product photo, also used as the order-form banner.
+export const PRODUCT_IMAGE = "/images/vigorking-combo.jpg";
+
 export const BRAND_GREEN = "#39593d";
 export const GOLD = "#e6cf73";
 export const FONT = "system-ui, -apple-system, Roboto, Arial, sans-serif";

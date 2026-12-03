@@ -2,7 +2,7 @@
 
 /* eslint-disable @next/next/no-img-element */
 import { Fragment, useEffect, useRef, useState } from "react";
-import { FONT as g, LP, SIDE_PADDING, openOrderModal } from "@/lib/site";
+import { FONT as g, LP, PRODUCT_IMAGE, SIDE_PADDING, openOrderModal } from "@/lib/site";
 import UpiModal from "./UpiModal";
 
 const TIMER_KEY = "ks_timer_end";
@@ -94,7 +94,7 @@ export default function ProductSection() {
           <div className="product-left-col">
             <div className="sticky-product-img">
               <img
-                src="/images/vigorking-combo.jpg"
+                src={PRODUCT_IMAGE}
                 alt="Rishikul VigorKing Combo - Power Capsule & Power Oil - 100% Ayurvedic"
                 fetchPriority="high"
                 loading="eager"

@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { CircleAlert, CircleCheck, CircleCheckBig, LoaderCircle, MapPin, X } from "lucide-react";
-import { BRAND_GREEN as vi, BUSINESS, FONT as Zm, GOLD, PACKS, type Pack, normalizePhone, validPhoneOrNull, isValidPhone } from "@/lib/site";
+import { BRAND_GREEN as vi, BUSINESS, FONT as Zm, GOLD, LP, PACKS, PRODUCT_IMAGE, type Pack, normalizePhone, validPhoneOrNull, isValidPhone } from "@/lib/site";
 
 type PinStatus = "idle" | "detecting" | "gps_ok" | "pin_ok" | "pin_err" | "gps_denied";
 
@@ -342,7 +342,7 @@ export default function OrderModal({ open, onClose, bannerUrl }: { open: boolean
             city: city.trim() || undefined,
             state: state.trim() || undefined,
             quantity: pack.qty,
-            product: "SUTRA GOLD+",
+            product: LP.LP_PRODUCT_NAME,
             source: source(),
             landingPageUrl: window.location.href,
             userAgent: navigator.userAgent,
@@ -461,11 +461,11 @@ export default function OrderModal({ open, onClose, bannerUrl }: { open: boolean
                 <div style={{ borderRadius: "20px 20px 0 0", overflow: "hidden" }}>
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
-                    src={bannerUrl || "/new-images/1.jpg"}
-                    alt="SUTRA GOLD+ Offer"
-                    style={{ width: "100%", display: "block", maxHeight: 200, objectFit: "cover" }}
+                    src={bannerUrl || PRODUCT_IMAGE}
+                    alt={`${LP.LP_PRODUCT_NAME} Offer`}
+                    style={{ width: "100%", display: "block", maxHeight: 200, objectFit: "cover", objectPosition: "center top" }}
                     onError={(e) => {
-                      (e.target as HTMLImageElement).src = "/new-images/1.jpg";
+                      (e.target as HTMLImageElement).src = PRODUCT_IMAGE;
                     }}
                   />
                 </div>

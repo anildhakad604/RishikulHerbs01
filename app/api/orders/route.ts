@@ -1,5 +1,5 @@
 import { saveRecord, str } from "@/lib/store";
-import { PACKS, isValidPhone, normalizePhone } from "@/lib/site";
+import { LP, PACKS, isValidPhone, normalizePhone } from "@/lib/site";
 
 export async function POST(request: Request) {
   let body: Record<string, unknown>;
@@ -37,7 +37,7 @@ export async function POST(request: Request) {
     state: str(body.state, 80),
     quantity: pack.qty,
     amount: pack.price,
-    product: "SUTRA GOLD+",
+    product: LP.LP_PRODUCT_NAME,
     payment: "COD",
     source: str(body.source, 120) || "direct",
     landingPageUrl: str(body.landingPageUrl, 1000),

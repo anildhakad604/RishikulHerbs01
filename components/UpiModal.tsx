@@ -1,13 +1,13 @@
 "use client";
 
 import { useState } from "react";
-import { UPI_DEFAULT_AMOUNT, UPI_ID, UPI_NAME, UPI_QR_IMAGE } from "@/lib/site";
+import { LP, UPI_DEFAULT_AMOUNT, UPI_ID, UPI_NAME, UPI_QR_IMAGE } from "@/lib/site";
 
 function upiLink(amount: number) {
   const pa = encodeURIComponent(UPI_ID);
   const pn = encodeURIComponent(UPI_NAME);
   const am = encodeURIComponent(String(amount));
-  const tn = encodeURIComponent("Sutra Gold+ Order");
+  const tn = encodeURIComponent(`${LP.LP_PRODUCT_NAME} Order`);
   return `upi://pay?pa=${pa}&pn=${pn}&am=${am}&cu=INR&tn=${tn}`;
 }
 

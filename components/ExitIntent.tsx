@@ -78,7 +78,7 @@ export default function ExitIntent() {
           <span className="exit-cta-title-gold">यह ऑफर मत छोड़िए</span>
         </h2>
         <p className="exit-cta-sub">
-          SUTRA GOLD+ अभी सिर्फ <strong>₹{price}</strong> में
+          {LP.LP_PRODUCT_NAME} अभी सिर्फ <strong>₹{price}</strong> में
           <br />
           <span className="exit-cta-cod">✅ Cash on Delivery उपलब्ध</span>
         </p>
