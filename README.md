@@ -1,36 +1,39 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# prakritiherbs.in — Next.js version
 
-## Getting Started
+A Next.js 16 (App Router) rebuild of the prakritiherbs.in landing page. It has the same layout, text, images, popups and order flow as the live site.
 
-First, run the development server:
+## Run
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev      # http://localhost:3000
+npm run build && npm start   # production
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Pages
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+| URL | What |
+| --- | --- |
+| `/` | Landing page |
+| `/s/:slug`, `/source-:slug` | Same landing page. The slug is saved as the order source. |
+| `/privacy`, `/terms`, `/refund`, `/disclaimer`, `/data-deletion` | Policy pages |
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Where things live
 
-## Learn More
+- `lib/site.ts`: `BUSINESS` (name, Hindi name, phone, email, GSTIN, site URL), product copy, packs and prices, UPI ID, payee name and QR image
+- `public/new-images/payment-qr.jpeg`: the client's payment QR shown in the Pay Online popup
+- `components/Logo.tsx`: text logo. Swap it for an <img> when the client sends a logo file.
+- `lib/policies.ts`: policy page text
+- `lib/jsonld.json`: SEO schema (Organization, Product, FAQ…)
+- `components/`: one file per section (Header, ProductSection, OrderModal, DiscountSpin, Footer, ExitIntent, LiveOrderPopup, UpiModal)
+- `public/`: all images and favicons, copied from the live site
 
-To learn more about Next.js, take a look at the following resources:
+## Orders & leads
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+The API routes `/api/orders`, `/api/abandoned-cart` and `/api/discount-spin` append records to `data/*.jsonl`. `data/` is git-ignored.
+Set `ORDER_WEBHOOK_URL` in `.env.local` to also POST every record to a webhook, for example a Google Apps Script that writes to a Sheet.
+`/api/public/pincode-lookup/:pin` fills in the city and state from the public India Post API.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Optional analytics
 
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Set `NEXT_PUBLIC_GA_ID=G-XXXXXXX` in `.env.local` to load Google Analytics. Meta Pixel / CAPI and Clarity are not included.

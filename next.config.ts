@@ -1,7 +1,6 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
   cacheComponents: true,
   partialPrefetching: true,
   turbopack: {
@@ -11,6 +10,14 @@ const nextConfig: NextConfig = {
         as: "*.css",
       },
     },
+  },
+  async rewrites() {
+    // Agency / campaign URLs render the landing page; the slug stays in the
+    // browser URL and is read client-side for order source attribution.
+    return [
+      { source: "/s/:slug", destination: "/" },
+      { source: "/source-:slug", destination: "/" },
+    ];
   },
 };
 
