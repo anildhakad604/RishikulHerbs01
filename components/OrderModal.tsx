@@ -367,7 +367,7 @@ export default function OrderModal({ open, onClose, bannerUrl }: { open: boolean
         if (res.ok) {
           const data = await res.json();
           accepted = data.success === true;
-          id = data.orderId || undefined; // empty while the DB is still assigning the RKH#### id
+          id = data.orderId || undefined; // empty while the DB is still assigning the RKCRM##### id
         }
       } catch {}
       // Only confirm when the server accepted the order; otherwise let the customer retry or call.

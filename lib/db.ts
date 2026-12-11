@@ -52,7 +52,7 @@ export function getPool(): Promise<sql.ConnectionPool> {
 }
 
 export type CrmOrder = {
-  /** Order IDs are this prefix + a running number shared by both sites, e.g. RKH0001. */
+  /** Order IDs are this prefix + a running number shared by both sites, e.g. RKCRM00001. */
   orderIdPrefix: string;
   name: string;
   phone: string;
@@ -83,8 +83,9 @@ export const DEDUPE_MINUTES = 10;
 
 /**
  * One transaction: an app lock serialises ID generation across both sites (it does not
- * lock CRM rows), the next number is MAX(existing prefix numbers) + 1, padded to 4 digits
- * (RKH0001 … RKH9999, then RKH10000). DateTime is stored in IST like the CRM's own rows.
+ * lock CRM rows), the next number is MAX(existing prefix numbers) + 1, padded to 5 digits
+ * (RKCRM00001 … RKCRM99999, then RKCRM100000), and skipped forward while that exact OrderId
+ * already exists in the table. DateTime is stored in IST like the CRM's own rows.
  */
 export const INSERT_ORDER_SQL = `
 SET NOCOUNT ON;
@@ -112,7 +113,13 @@ BEGIN
     SELECT MAX(TRY_CAST(SUBSTRING(OrderId, LEN(@Prefix) + 1, 20) AS int))
     FROM dbo.TblOrders
     WHERE OrderId LIKE @Prefix + '[0-9]%'), 0);
-  DECLARE @OrderId varchar(100) = @Prefix + FORMAT(@Next, '0000');
+  DECLARE @OrderId varchar(100) = @Prefix + FORMAT(@Next, '00000');
+  -- Never reuse an ID: if this exact OrderId is already in the table, step to the next number.
+  WHILE EXISTS (SELECT 1 FROM dbo.TblOrders WHERE OrderId = @OrderId)
+  BEGIN
+    SET @Next = @Next + 1;
+    SET @OrderId = @Prefix + FORMAT(@Next, '00000');
+  END
 
   INSERT INTO dbo.TblOrders
     (OrderId, DateTime, Name, Number, Address, City, Pincode, Status, WebsiteSource,
@@ -126,7 +133,7 @@ BEGIN
   SELECT @OrderId AS OrderId, @NewId AS Id, CAST(0 AS bit) AS Duplicate;
 END`;
 
-/** Inserts one website order into dbo.TblOrders and returns its new RKH#### order ID. */
+/** Inserts one website order into dbo.TblOrders and returns its new RKCRM##### order ID. */
 export async function insertOrder(o: CrmOrder): Promise<SavedOrder> {
   const pool = await getPool();
   const result = await pool

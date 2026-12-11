@@ -57,8 +57,8 @@ export const UPI_DEFAULT_AMOUNT = Math.round(Number(LP.LP_PRODUCT_PRICE) * 0.9);
  * (the same table the www.rishikulherbs.shop site writes to).
  */
 export const CRM_ORDER = {
-  /** Running order number shared with the other website, assigned by the database: RKH0001, RKH0002, … */
-  ORDER_ID_PREFIX: "RKH",
+  /** Running order number shared with the other website, assigned by the database: RKCRM00001, RKCRM00002, … */
+  ORDER_ID_PREFIX: "RKCRM",
   STATUS: "Confirm Order",
   PAYMENT_STATUS: "Pending",
   /** Product name as the CRM knows it (its product filter matches on this). */

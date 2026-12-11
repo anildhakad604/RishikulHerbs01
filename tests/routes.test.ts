@@ -26,7 +26,7 @@ import type { CrmOrder } from "@/lib/db";
 import { CUSTOMER_WAIT_MS, RETRY_DELAYS_MS } from "@/lib/orders";
 import { CRM_ORDER } from "@/lib/site";
 
-const saved = { orderId: "RKH0002", id: 1451, duplicate: false };
+const saved = { orderId: "RKCRM00002", id: 1451, duplicate: false };
 
 const post = (body: unknown) =>
   new Request("http://localhost/api", {
@@ -65,13 +65,13 @@ beforeEach(() => {
 afterEach(() => vi.useRealTimers());
 
 describe("POST /api/orders: saving to the shared CRM table", () => {
-  it("inserts the mapped row and returns the RKH id from the database", async () => {
+  it("inserts the mapped row and returns the RKCRM id from the database", async () => {
     const res = await orders(post(validOrder));
     expect(res.status).toBe(200);
-    expect(await res.json()).toEqual({ success: true, orderId: "RKH0002" });
+    expect(await res.json()).toEqual({ success: true, orderId: "RKCRM00002" });
     const row: CrmOrder = h.insertOrder.mock.calls[0][0];
     expect(row).toEqual({
-      orderIdPrefix: "RKH",
+      orderIdPrefix: "RKCRM",
       name: "Ramesh Kumar",
       phone: "9876543210",
       address: "12, MG Road",
@@ -92,8 +92,8 @@ describe("POST /api/orders: saving to the shared CRM table", () => {
     expect(h.saveRecord).not.toHaveBeenCalled(); // no local file once the DB has it
   });
 
-  it("uses the same RKH prefix as the other website", () => {
-    expect(CRM_ORDER.ORDER_ID_PREFIX).toBe("RKH");
+  it("uses the same RKCRM prefix as the other website", () => {
+    expect(CRM_ORDER.ORDER_ID_PREFIX).toBe("RKCRM");
   });
 
   it.each([
@@ -160,7 +160,7 @@ describe("POST /api/orders: slow or failing database", () => {
     h.insertOrder.mockRejectedValueOnce(new Error("timeout")).mockResolvedValue(saved);
     const pending = orders(post(validOrder));
     await vi.advanceTimersByTimeAsync(RETRY_DELAYS_MS[1]);
-    expect(await (await pending).json()).toEqual({ success: true, orderId: "RKH0002" });
+    expect(await (await pending).json()).toEqual({ success: true, orderId: "RKCRM00002" });
     expect(h.insertOrder).toHaveBeenCalledTimes(2);
   });
 

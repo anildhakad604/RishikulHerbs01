@@ -7,7 +7,7 @@ const h = vi.hoisted(() => {
     configs: [] as Record<string, unknown>[],
     connectCalls: 0,
     failConnects: 0,
-    recordset: [{ OrderId: "RKH0001", Id: 1450, Duplicate: false }] as unknown[] | undefined,
+    recordset: [{ OrderId: "RKCRM00001", Id: 1450, Duplicate: false }] as unknown[] | undefined,
   };
   const type = (name: string) => (len?: unknown) => ({ name, len });
   class ConnectionPool {
@@ -57,7 +57,7 @@ import { DEDUPE_MINUTES, INSERT_ORDER_SQL, getPool, insertOrder, type CrmOrder }
 const ENV = { DB_SERVER: "10.0.0.1", DB_PORT: "1433", DB_NAME: "RishikulHerbs", DB_USER: "u", DB_PASSWORD: "p" };
 
 const order: CrmOrder = {
-  orderIdPrefix: "RKH",
+  orderIdPrefix: "RKCRM",
   name: "राम कुमार",
   phone: "9876543210",
   address: "12, MG Road",
@@ -83,7 +83,7 @@ beforeEach(() => {
     configs: [],
     connectCalls: 0,
     failConnects: 0,
-    recordset: [{ OrderId: "RKH0001", Id: 1450, Duplicate: false }],
+    recordset: [{ OrderId: "RKCRM00001", Id: 1450, Duplicate: false }],
   });
   for (const [k, v] of Object.entries(ENV)) vi.stubEnv(k, v);
 });
@@ -110,9 +110,17 @@ describe("INSERT_ORDER_SQL", () => {
     expect(sqlText.match(/COMMIT TRANSACTION/g)).toHaveLength(2); // both branches commit
   });
 
-  it("numbers orders as prefix + 4-digit running number from the highest existing one", () => {
-    expect(INSERT_ORDER_SQL).toContain("@Prefix + FORMAT(@Next, '0000')");
+  it("numbers orders as prefix + 5-digit running number from the highest existing one", () => {
+    expect(INSERT_ORDER_SQL).toContain("@Prefix + FORMAT(@Next, '00000')");
+    expect(INSERT_ORDER_SQL).not.toContain("FORMAT(@Next, '0000')");
     expect(INSERT_ORDER_SQL).toContain("OrderId LIKE @Prefix + '[0-9]%'");
+  });
+
+  it("skips forward while the generated OrderId already exists, before inserting", () => {
+    const loop = INSERT_ORDER_SQL.indexOf("WHILE EXISTS (SELECT 1 FROM dbo.TblOrders WHERE OrderId = @OrderId)");
+    expect(loop).toBeGreaterThan(INSERT_ORDER_SQL.indexOf("DECLARE @OrderId"));
+    expect(loop).toBeLessThan(INSERT_ORDER_SQL.indexOf("INSERT INTO dbo.TblOrders"));
+    expect(INSERT_ORDER_SQL).toContain("SET @Next = @Next + 1;");
   });
 
   it("stores DateTime in IST and never updates or deletes", () => {
@@ -128,7 +136,7 @@ describe("insertOrder", () => {
     const params = new Set([...INSERT_ORDER_SQL.matchAll(/@(\w+)/g)].map((m) => m[1]).filter((p) => !declared.has(p) && !/^(Resource|LockMode|LockOwner|LockTimeout)$/.test(p)));
     expect(new Set(h.state.inputs.keys())).toEqual(params);
     const v = (k: string) => h.state.inputs.get(k)!.value;
-    expect(v("Prefix")).toBe("RKH");
+    expect(v("Prefix")).toBe("RKCRM");
     expect(v("DedupeMinutes")).toBe(DEDUPE_MINUTES);
     expect(v("Name")).toBe("राम कुमार");
     expect(v("Number")).toBe("9876543210");
@@ -138,12 +146,12 @@ describe("insertOrder", () => {
   });
 
   it("returns the order id the database assigned", async () => {
-    await expect(insertOrder(order)).resolves.toEqual({ orderId: "RKH0001", id: 1450, duplicate: false });
+    await expect(insertOrder(order)).resolves.toEqual({ orderId: "RKCRM00001", id: 1450, duplicate: false });
   });
 
   it("reports a de-duplicated repeat", async () => {
-    h.state.recordset = [{ OrderId: "RKH0004", Id: 1453, Duplicate: true }];
-    await expect(insertOrder(order)).resolves.toEqual({ orderId: "RKH0004", id: 1453, duplicate: true });
+    h.state.recordset = [{ OrderId: "RKCRM00004", Id: 1453, Duplicate: true }];
+    await expect(insertOrder(order)).resolves.toEqual({ orderId: "RKCRM00004", id: 1453, duplicate: true });
   });
 
   it("throws if the database returns no order id", async () => {

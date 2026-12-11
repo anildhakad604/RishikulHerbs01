@@ -6,7 +6,7 @@ import { CRM_ORDER, PACKS, isValidPhone, normalizePhone } from "@/lib/site";
 
 /**
  * Orders go to dbo.TblOrders in the shared CRM database. Logins to that server take 5 s to
- * over 45 s: the customer waits up to CUSTOMER_WAIT_MS for their RKH#### order ID, then the
+ * over 45 s: the customer waits up to CUSTOMER_WAIT_MS for their RKCRM##### order ID, then the
  * save continues in after(). 3 attempts of up to ~75 s each fit in 300 s.
  */
 export const maxDuration = 300;
