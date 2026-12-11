@@ -3,6 +3,8 @@ import type { NextConfig } from "next";
 const nextConfig: NextConfig = {
   cacheComponents: true,
   partialPrefetching: true,
+  // Load the SQL Server driver from node_modules at runtime instead of bundling it.
+  serverExternalPackages: ["mssql", "tedious"],
   turbopack: {
     rules: {
       "*.css": {

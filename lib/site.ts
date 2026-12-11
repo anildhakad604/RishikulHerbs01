@@ -52,6 +52,21 @@ export const UPI_QR_IMAGE = "/new-images/payment-qr.jpeg";
 // Product price minus the advertised 10% online-payment discount (1499 -> 1349).
 export const UPI_DEFAULT_AMOUNT = Math.round(Number(LP.LP_PRODUCT_PRICE) * 0.9);
 
+/**
+ * How orders are written to dbo.TblOrders in the shared RishikulHerbs CRM database
+ * (the same table the rishikulherbs.shop site writes to).
+ */
+export const CRM_ORDER = {
+  /** Running order number shared with the other website, assigned by the database: RKH0001, RKH0002, … */
+  ORDER_ID_PREFIX: "RKH",
+  STATUS: "Confirm Order",
+  PAYMENT_STATUS: "Pending",
+  /** Product name as the CRM knows it (its product filter matches on this). */
+  PRODUCT_NAME: "VigorKing Power Combo",
+  WEBSITE_SOURCE: "rishikulherbs.com",
+  CHANNEL_NAME: "rishikulherbs.com",
+} as const;
+
 export function openOrderModal() {
   window.dispatchEvent(new CustomEvent("openOrderModal"));
 }

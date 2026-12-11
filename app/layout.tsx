@@ -2,7 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { DM_Sans, Playfair_Display } from "next/font/google";
 import Script from "next/script";
 import jsonLd from "@/lib/jsonld.json";
-import { BUSINESS } from "@/lib/site";
+import { BUSINESS, LP, PACKS, PRODUCT_IMAGE } from "@/lib/site";
 import "./globals.css";
 
 const dmSans = DM_Sans({
@@ -19,15 +19,19 @@ const playfair = Playfair_Display({
 
 const SITE = BUSINESS.SITE_URL;
 const BRAND = BUSINESS.NAME;
-const OG_IMAGE = `${SITE}/images/og-sutra-gold.jpg`;
+// Product name, price and image come from lib/site.ts so search/share text always matches the page.
+const PRODUCT = LP.LP_PRODUCT_NAME;
+const PRICE = PACKS[0].price.toLocaleString("en-IN");
+const OG_IMAGE = `${SITE}${PRODUCT_IMAGE}`;
+const TITLE = `${PRODUCT} | VigorKing Power Oil + Power Capsule | ${BRAND}`;
+const DESCRIPTION = `Buy ${PRODUCT} — VigorKing Power Oil (15 ml) + VigorKing Power Capsule (30 capsules) by ${BRAND}. 100% Ayurvedic, made with natural herbs like Ashwagandha, Shilajit, Safed Musli, Kaunch Beej and Shatavari. Packs from ₹${PRICE} (1-month course). Cash on Delivery & free shipping across India.`;
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE),
-  title: `SUTRA GOLD+ | Best Ayurvedic Supplement for Men | Stamina, Vitality & Strength | ${BRAND}`,
-  description:
-    "Buy SUTRA GOLD+ - India's premium Ayurvedic men's wellness supplement with 18+ powerful herbs including Shilajit, Ashwagandha & Safed Musli. GMP Certified, 100% Natural, Zero Side Effects. COD Available. Price ₹999. Free Shipping Pan-India. Supports stamina, energy & testosterone balance naturally.",
+  title: TITLE,
+  description: DESCRIPTION,
   keywords:
-    "ayurvedic supplement for men, best stamina booster India, shilajit ashwagandha capsules, men vitality supplement, SUTRA GOLD+, RishiKul Herbs, GMP certified herbal supplement, COD ayurvedic supplement, natural testosterone booster India, ayurvedic medicine for men, herbal capsules men, safed musli supplement",
+    "Rishikul VigorKing Combo, VigorKing Power Oil, VigorKing Power Capsule, RishiKul Herbs, ayurvedic stamina capsule, ashwagandha shilajit safed musli, ayurvedic oil for men, herbal wellness combo, COD ayurvedic product",
   robots: "index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1",
   authors: [{ name: BRAND }],
   alternates: {
@@ -35,9 +39,8 @@ export const metadata: Metadata = {
     languages: { hi: `${SITE}/`, en: `${SITE}/`, "x-default": `${SITE}/` },
   },
   openGraph: {
-    title: `SUTRA GOLD+ | Best Ayurvedic Supplement for Men | ${BRAND}`,
-    description:
-      "SUTRA GOLD+ — 18+ Powerful Ayurvedic Herbs. Shilajit, Ashwagandha, Safed Musli. GMP Certified. 100% Natural. Zero Side Effects. Price ₹999. COD Available across India. Supports stamina, vitality & energy naturally.",
+    title: TITLE,
+    description: DESCRIPTION,
     url: `${SITE}/`,
     siteName: BRAND,
     locale: "hi_IN",
@@ -45,18 +48,18 @@ export const metadata: Metadata = {
     images: [
       {
         url: OG_IMAGE,
-        width: 1200,
-        height: 630,
-        alt: `SUTRA GOLD+ - Premium Ayurvedic Supplement for Men by ${BRAND}`,
+        width: 1254,
+        height: 1254,
+        alt: `${PRODUCT} - VigorKing Power Oil + Power Capsule by ${BRAND}`,
         type: "image/jpeg",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: `SUTRA GOLD+ | Best Ayurvedic Supplement for Men | ${BRAND}`,
-    description: "18+ Powerful Ayurvedic Herbs — Shilajit, Ashwagandha, Safed Musli. GMP Certified. ₹999. COD Available Pan-India.",
-    images: [{ url: OG_IMAGE, alt: `SUTRA GOLD+ Ayurvedic Supplement by ${BRAND}` }],
+    title: TITLE,
+    description: `VigorKing Power Oil + Power Capsule. 100% Ayurvedic. From ₹${PRICE}. COD Available Pan-India.`,
+    images: [{ url: OG_IMAGE, alt: `${PRODUCT} by ${BRAND}` }],
   },
   icons: {
     icon: [
@@ -69,7 +72,7 @@ export const metadata: Metadata = {
   other: {
     language: "Hindi, English",
     "og:type": "product",
-    "product:price:amount": "999",
+    "product:price:amount": String(PACKS[0].price),
     "product:price:currency": "INR",
     "product:availability": "in stock",
     "product:brand": BRAND,

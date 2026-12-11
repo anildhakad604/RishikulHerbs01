@@ -1,6 +1,6 @@
-import { BUSINESS } from "@/lib/site";
+import { BUSINESS, LP } from "@/lib/site";
 
-const DISCLAIMER = `SUTRA GOLD+ is an Ayurvedic proprietary medicine manufactured by ${BUSINESS.NAME}. This product is not intended to diagnose, treat, cure, or prevent any disease. Results may vary from person to person. The statements made on this website have not been evaluated by any regulatory authority.
+const DISCLAIMER = `${LP.LP_PRODUCT_NAME} is an Ayurvedic proprietary medicine manufactured by ${BUSINESS.NAME}. This product is not intended to diagnose, treat, cure, or prevent any disease. Results may vary from person to person. The statements made on this website have not been evaluated by any regulatory authority.
 
 This product is meant for adult males above 18 years of age only. Consult a qualified Ayurvedic or medical practitioner before use if you have any underlying health condition, are on prescription medication, or have known allergies to any of the listed ingredients.
 

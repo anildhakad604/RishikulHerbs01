@@ -44,6 +44,11 @@ function orderedToday(phone: string) {
     return false;
   }
 }
+function markOrderedToday(phone: string) {
+  try {
+    localStorage.setItem(`crm_ordered_${phone}_${istDate()}`, "1");
+  } catch {}
+}
 
 function saveAbandonedCart(sessionId: string, name: string, phone: string, address: string, pincode: string, source: string) {
   const n = name.trim();
@@ -271,6 +276,11 @@ export default function OrderModal({ open, onClose, bannerUrl }: { open: boolean
     };
   }, [open]);
 
+  // Open the (slow) database connection while the customer fills in the form
+  useEffect(() => {
+    if (open) fetch("/api/orders/warmup", { method: "POST", keepalive: true }).catch(() => {});
+  }, [open]);
+
   // Focus phone field shortly after opening
   useEffect(() => {
     if (!open) return;
@@ -329,11 +339,14 @@ export default function OrderModal({ open, onClose, bannerUrl }: { open: boolean
     }
     setSubmitting(true);
     try {
+      let accepted = false;
       let id: string | undefined;
       try {
         const res = await fetch("/api/orders", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
+          // The server waits up to 25 s for the database; a retry after this is de-duplicated server-side.
+          signal: AbortSignal.timeout(45_000),
           body: JSON.stringify({
             name: name.trim(),
             phone: p,
@@ -351,8 +364,15 @@ export default function OrderModal({ open, onClose, bannerUrl }: { open: boolean
             _wurl: "",
           }),
         });
-        if (res.ok) id = (await res.json()).orderId;
+        if (res.ok) {
+          const data = await res.json();
+          accepted = data.success === true;
+          id = data.orderId || undefined; // empty while the DB is still assigning the RKH#### id
+        }
       } catch {}
+      // Only confirm when the server accepted the order; otherwise let the customer retry or call.
+      if (!accepted) throw new Error("Order was not accepted by the server");
+      markOrderedToday(p);
       setSubmitting(false);
       setOrderId(id);
       setSuccess(true);
