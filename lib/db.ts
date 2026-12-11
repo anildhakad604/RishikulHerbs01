@@ -112,7 +112,11 @@ BEGIN
   DECLARE @Next int = 1 + ISNULL((
     SELECT MAX(TRY_CAST(SUBSTRING(OrderId, LEN(@Prefix) + 1, 20) AS int))
     FROM dbo.TblOrders
-    WHERE OrderId LIKE @Prefix + '[0-9]%'), 0);
+    WHERE OrderId LIKE @Prefix + '[0-9]%'
+      -- Only prefix + up to 9 digits counts: a hand-typed RKCRM2147483647 would otherwise overflow
+      -- @Next and stop every website order. Longer IDs are still avoided by the EXISTS loop below.
+      AND SUBSTRING(OrderId, LEN(@Prefix) + 1, 100) NOT LIKE '%[^0-9]%'
+      AND LEN(OrderId) <= LEN(@Prefix) + 9), 0);
   DECLARE @OrderId varchar(100) = @Prefix + FORMAT(@Next, '00000');
   -- Never reuse an ID: if this exact OrderId is already in the table, step to the next number.
   WHILE EXISTS (SELECT 1 FROM dbo.TblOrders WHERE OrderId = @OrderId)

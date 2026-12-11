@@ -134,6 +134,11 @@ describe("POST /api/orders: validation", () => {
     expect((await orders(post("{bad"))).status).toBe(400);
   });
 
+  it.each(["null", "[]", "123", '"text"'])("rejects a JSON body of %s with 400 (not a 500)", async (raw) => {
+    expect((await orders(post(raw))).status).toBe(400);
+    expect(h.insertOrder).not.toHaveBeenCalled();
+  });
+
   it.each([
     ["name too short", { name: "A" }],
     ["phone invalid", { phone: "12345" }],

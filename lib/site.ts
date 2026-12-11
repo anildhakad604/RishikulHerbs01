@@ -44,10 +44,13 @@ export type Pack = (typeof PACKS)[number];
 
 // UPI details shown in the "Pay Online" modal.
 // UPI_ID is used by the "pay with UPI app" button and shown as text.
-// UPI_QR_IMAGE is the client's own payment QR poster, shown as-is.
-// NOTE: the QR in that image encodes rishikulherbs@axl (not @ybl).
+// The QR is generated with the amount in it (UPI_QR_ID / UPI_QR_NAME: the same payee as the
+// client's own PhonePe QR poster, which has no amount, so apps asked the customer to type it).
+// UPI_QR_IMAGE, that poster, is shown only if the generated QR cannot be drawn.
 export const UPI_ID = "Rishikulherbs@ybl";
 export const UPI_NAME = BUSINESS.NAME;
+export const UPI_QR_ID = "rishikulherbs@axl";
+export const UPI_QR_NAME = "RISHIKUL HERBS";
 export const UPI_QR_IMAGE = "/new-images/payment-qr.jpeg";
 // Product price minus the advertised 10% online-payment discount (1499 -> 1349).
 export const UPI_DEFAULT_AMOUNT = Math.round(Number(LP.LP_PRODUCT_PRICE) * 0.9);

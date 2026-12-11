@@ -116,6 +116,11 @@ describe("INSERT_ORDER_SQL", () => {
     expect(INSERT_ORDER_SQL).toContain("OrderId LIKE @Prefix + '[0-9]%'");
   });
 
+  it("only counts prefix + up to 9 digits, so a hand-typed huge ID cannot overflow the counter", () => {
+    expect(INSERT_ORDER_SQL).toContain("SUBSTRING(OrderId, LEN(@Prefix) + 1, 100) NOT LIKE '%[^0-9]%'");
+    expect(INSERT_ORDER_SQL).toContain("LEN(OrderId) <= LEN(@Prefix) + 9");
+  });
+
   it("skips forward while the generated OrderId already exists, before inserting", () => {
     const loop = INSERT_ORDER_SQL.indexOf("WHILE EXISTS (SELECT 1 FROM dbo.TblOrders WHERE OrderId = @OrderId)");
     expect(loop).toBeGreaterThan(INSERT_ORDER_SQL.indexOf("DECLARE @OrderId"));

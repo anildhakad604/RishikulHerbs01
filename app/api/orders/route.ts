@@ -18,6 +18,9 @@ export async function POST(request: Request) {
   } catch {
     return Response.json({ success: false, error: "Invalid JSON" }, { status: 400 });
   }
+  if (!body || typeof body !== "object" || Array.isArray(body)) {
+    return Response.json({ success: false, error: "Invalid JSON" }, { status: 400 });
+  }
 
   // Honeypot field filled → silently accept without saving (bot)
   if (str(body._wurl)) return Response.json({ success: true, orderId: null });
