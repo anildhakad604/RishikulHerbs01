@@ -2,7 +2,7 @@ import sql from "mssql";
 
 /**
  * SQL Server connection for the RishikulHerbs CRM database.
- * Both websites (rishikulherbs.shop and the RishukulHerbs01 site) write orders
+ * Both websites (rishikulherbs.shop and rishikulherbs.in) write orders
  * to the same dbo.TblOrders table through an identical copy of this file.
  *
  * Credentials come from env vars (DB_SERVER, DB_PORT, DB_NAME, DB_USER,

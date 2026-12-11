@@ -7,7 +7,7 @@ export const BUSINESS = {
   PHONE_DISPLAY: "+91 88713 27436", // for sentences / policy pages
   EMAIL: "support@rishikulherbs.com",
   GSTIN: "23MHGPS2643E1Z8",
-  SITE_URL: "https://rishikulherbs.com",
+  SITE_URL: "https://www.rishikulherbs.in",
 } as const;
 
 // Landing-page configuration (product copy + contact shown on the page).
@@ -54,7 +54,7 @@ export const UPI_DEFAULT_AMOUNT = Math.round(Number(LP.LP_PRODUCT_PRICE) * 0.9);
 
 /**
  * How orders are written to dbo.TblOrders in the shared RishikulHerbs CRM database
- * (the same table the rishikulherbs.shop site writes to).
+ * (the same table the www.rishikulherbs.shop site writes to).
  */
 export const CRM_ORDER = {
   /** Running order number shared with the other website, assigned by the database: RKH0001, RKH0002, … */
@@ -63,8 +63,8 @@ export const CRM_ORDER = {
   PAYMENT_STATUS: "Pending",
   /** Product name as the CRM knows it (its product filter matches on this). */
   PRODUCT_NAME: "VigorKing Power Combo",
-  WEBSITE_SOURCE: "rishikulherbs.com",
-  CHANNEL_NAME: "rishikulherbs.com",
+  WEBSITE_SOURCE: "rishikulherbs.in",
+  CHANNEL_NAME: "rishikulherbs.in",
 } as const;
 
 export function openOrderModal() {

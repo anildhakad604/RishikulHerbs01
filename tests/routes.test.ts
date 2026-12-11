@@ -45,7 +45,7 @@ const validOrder = {
   quantity: 2,
   amount: 1, // tampered price: must be ignored
   source: "meta",
-  landingPageUrl: "https://rishikulherbs.com/s/meta",
+  landingPageUrl: "https://www.rishikulherbs.in/s/meta",
   userAgent: "test",
   cartSessionId: "abc",
   _wurl: "",
@@ -80,8 +80,8 @@ describe("POST /api/orders: saving to the shared CRM table", () => {
       state: "MADHYA PRADESH",
       district: "INDORE",
       status: "Confirm Order",
-      websiteSource: "rishikulherbs.com",
-      channelName: "rishikulherbs.com",
+      websiteSource: "rishikulherbs.in",
+      channelName: "rishikulherbs.in",
       paymentStatus: "Pending",
       productName: "VigorKing Power Combo",
       quantity: 2,
@@ -186,7 +186,7 @@ describe("POST /api/orders: slow or failing database", () => {
     expect(h.insertOrder).toHaveBeenCalledTimes(3);
     expect(h.saveRecord).toHaveBeenCalledWith(
       "orders-unsaved",
-      expect.objectContaining({ phone: "9876543210", price: 1999, landingPageUrl: "https://rishikulherbs.com/s/meta", cartSessionId: "abc" }),
+      expect.objectContaining({ phone: "9876543210", price: 1999, landingPageUrl: "https://www.rishikulherbs.in/s/meta", cartSessionId: "abc" }),
     );
   });
 

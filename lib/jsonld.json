@@ -2,20 +2,20 @@
   {
     "@context": "https://schema.org",
     "@type": "Organization",
-    "@id": "https://rishikulherbs.com/#organization",
+    "@id": "https://www.rishikulherbs.in/#organization",
     "name": "RishiKul Herbs",
     "alternateName": [
       "Rishikul Herbs",
       "RishiKul"
     ],
-    "url": "https://rishikulherbs.com",
+    "url": "https://www.rishikulherbs.in",
     "logo": {
       "@type": "ImageObject",
-      "url": "https://rishikulherbs.com/new-images/rishikul-logo.png",
+      "url": "https://www.rishikulherbs.in/new-images/rishikul-logo.png",
       "width": 480,
       "height": 156
     },
-    "image": "https://rishikulherbs.com/images/vigorking-combo.jpg",
+    "image": "https://www.rishikulherbs.in/images/vigorking-combo.jpg",
     "telephone": "+918871327436",
     "email": "support@rishikulherbs.com",
     "sameAs": [
@@ -36,12 +36,12 @@
   {
     "@context": "https://schema.org",
     "@type": "WebSite",
-    "@id": "https://rishikulherbs.com/#website",
-    "url": "https://rishikulherbs.com",
+    "@id": "https://www.rishikulherbs.in/#website",
+    "url": "https://www.rishikulherbs.in",
     "name": "RishiKul Herbs",
     "description": "Shop Rishikul VigorKing Combo — VigorKing Power Oil + Power Capsule. 100% Ayurvedic. COD available across India. Packs from ₹1,499.",
     "publisher": {
-      "@id": "https://rishikulherbs.com/#organization"
+      "@id": "https://www.rishikulherbs.in/#organization"
     },
     "inLanguage": [
       "hi-IN",
@@ -51,7 +51,7 @@
   {
     "@context": "https://schema.org",
     "@type": "Product",
-    "@id": "https://rishikulherbs.com/#product-vigorking-combo",
+    "@id": "https://www.rishikulherbs.in/#product-vigorking-combo",
     "name": "Rishikul VigorKing Combo",
     "alternateName": [
       "VigorKing Combo",
@@ -64,19 +64,19 @@
     },
     "manufacturer": {
       "@type": "Organization",
-      "@id": "https://rishikulherbs.com/#organization",
+      "@id": "https://www.rishikulherbs.in/#organization",
       "name": "RishiKul Herbs"
     },
     "image": [
-      "https://rishikulherbs.com/images/vigorking-combo.jpg"
+      "https://www.rishikulherbs.in/images/vigorking-combo.jpg"
     ],
-    "url": "https://rishikulherbs.com/",
+    "url": "https://www.rishikulherbs.in/",
     "category": "Ayurvedic Supplement",
     "keywords": "VigorKing, ayurvedic capsule, ayurvedic oil, ashwagandha, shilajit, safed musli, herbal wellness, COD",
     "offers": {
       "@type": "Offer",
-      "@id": "https://rishikulherbs.com/#offer-vigorking-combo",
-      "url": "https://rishikulherbs.com/",
+      "@id": "https://www.rishikulherbs.in/#offer-vigorking-combo",
+      "url": "https://www.rishikulherbs.in/",
       "priceCurrency": "INR",
       "price": "1499",
       "priceValidUntil": "2027-12-31",
@@ -84,7 +84,7 @@
       "itemCondition": "https://schema.org/NewCondition",
       "seller": {
         "@type": "Organization",
-        "@id": "https://rishikulherbs.com/#organization",
+        "@id": "https://www.rishikulherbs.in/#organization",
         "name": "RishiKul Herbs"
       },
       "hasMerchantReturnPolicy": {
@@ -153,7 +153,7 @@
   {
     "@context": "https://schema.org",
     "@type": "FAQPage",
-    "@id": "https://rishikulherbs.com/#faqpage",
+    "@id": "https://www.rishikulherbs.in/#faqpage",
     "name": "Rishikul VigorKing Combo FAQ — RishiKul Herbs",
     "mainEntity": [
       {
@@ -230,29 +230,29 @@
         "@type": "ListItem",
         "position": 1,
         "name": "Home",
-        "item": "https://rishikulherbs.com/"
+        "item": "https://www.rishikulherbs.in/"
       },
       {
         "@type": "ListItem",
         "position": 2,
         "name": "Ayurvedic Wellness",
-        "item": "https://rishikulherbs.com/"
+        "item": "https://www.rishikulherbs.in/"
       },
       {
         "@type": "ListItem",
         "position": 3,
         "name": "Rishikul VigorKing Combo",
-        "item": "https://rishikulherbs.com/"
+        "item": "https://www.rishikulherbs.in/"
       }
     ]
   },
   {
     "@context": "https://schema.org",
     "@type": "Store",
-    "@id": "https://rishikulherbs.com/#store",
+    "@id": "https://www.rishikulherbs.in/#store",
     "name": "RishiKul Herbs",
     "description": "Buy Rishikul VigorKing Combo online with COD across India. Packs from ₹1,499.",
-    "url": "https://rishikulherbs.com",
+    "url": "https://www.rishikulherbs.in",
     "telephone": "+918871327436",
     "email": "support@rishikulherbs.com",
     "priceRange": "₹1499 - ₹2399",
@@ -271,7 +271,7 @@
           "itemOffered": {
             "@type": "Product",
             "name": "Rishikul VigorKing Combo",
-            "@id": "https://rishikulherbs.com/#product-vigorking-combo"
+            "@id": "https://www.rishikulherbs.in/#product-vigorking-combo"
           }
         }
       ]
