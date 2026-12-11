@@ -1,3 +1,4 @@
+import { isIP } from "node:net";
 import sql from "mssql";
 
 /**
@@ -24,7 +25,14 @@ function dbConfig(): sql.config {
     database: DB_NAME,
     user: DB_USER,
     password: DB_PASSWORD,
-    options: { encrypt: true, trustServerCertificate: true },
+    options: {
+      encrypt: true,
+      trustServerCertificate: true,
+      // The driver uses the server address as the TLS server name, and current Node.js (on Vercel)
+      // refuses an IP address there. The certificate is not checked (trustServerCertificate), so any
+      // host name works; a DNS name in DB_SERVER is used as-is.
+      ...(isIP(DB_SERVER) ? { serverName: "localhost" } : {}),
+    },
     connectionTimeout: 70_000,
     requestTimeout: 30_000,
     pool: { max: 3, min: 0, idleTimeoutMillis: 60_000, acquireTimeoutMillis: 75_000, createTimeoutMillis: 75_000 },

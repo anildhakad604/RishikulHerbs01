@@ -188,6 +188,12 @@ describe("POST /api/orders: slow or failing database", () => {
       "orders-unsaved",
       expect.objectContaining({ phone: "9876543210", price: 1999, landingPageUrl: "https://www.rishikulherbs.in/s/meta", cartSessionId: "abc" }),
     );
+    // The whole order is in the log line, so it can be recovered from Vercel → Logs (no writable disk there).
+    const logged = (console.error as unknown as { mock: { calls: unknown[][] } }).mock.calls.map((c) => String(c[0])).find((m) => m.includes("ORDER NOT SAVED TO DB"));
+    expect(logged).toContain("Failed to connect");
+    expect(logged).toContain('"phone":"9876543210"');
+    expect(logged).toContain('"address":"12, MG Road"');
+    expect(logged).toContain('"price":1999');
   });
 
   it("allows enough function time for 3 slow login attempts", () => {

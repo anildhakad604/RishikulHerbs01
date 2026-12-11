@@ -23,7 +23,11 @@ export async function saveOrderWithRetry(
       console.error(`[orders] insert failed for ${order.phone}:`, err instanceof Error ? err.message : err);
     }
   }
-  console.error(`[orders] ORDER NOT SAVED TO DB for ${order.phone}`, lastErr);
+  // The full order goes into the log line itself: on Vercel the file fallback below cannot write
+  // (read-only disk), so Vercel → Logs is where an unsaved order can be recovered from.
+  console.error(
+    `[orders] ORDER NOT SAVED TO DB for ${order.phone}: ${lastErr instanceof Error ? lastErr.message : String(lastErr)} | order=${JSON.stringify(order)}`,
+  );
   try {
     await onGiveUp(order, lastErr);
   } catch (err) {

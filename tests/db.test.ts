@@ -196,6 +196,20 @@ describe("getPool", () => {
     expect(h.state.configs[0].connectionTimeout as number).toBeGreaterThanOrEqual(60_000);
   });
 
+  it("never passes an IP address as the TLS server name (Vercel's Node.js rejects it)", async () => {
+    await getPool();
+    const options = h.state.configs[0].options as Record<string, unknown>;
+    expect(options.serverName).toBe("localhost");
+  });
+
+  it("keeps a DNS host name as its own TLS server name", async () => {
+    vi.stubEnv("DB_SERVER", "db.example.com");
+    await getPool();
+    const options = h.state.configs[0].options as Record<string, unknown>;
+    expect(options.serverName).toBeUndefined();
+    expect(h.state.configs[0].server).toBe("db.example.com");
+  });
+
   it("defaults the port to 1433", async () => {
     vi.stubEnv("DB_PORT", "");
     await getPool();
